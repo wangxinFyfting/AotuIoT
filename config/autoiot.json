@@ -1,0 +1,64 @@
+{
+  "product": {
+    "model": "demo_a",
+    "lcd_variant": "lcd_type_a"
+  },
+  "services": [
+    {
+      "name": "10ms_tasks",
+      "period_ms": 10,
+      "tasks": ["task1_sample"]
+    },
+    {
+      "name": "100ms_tasks",
+      "period_ms": 100,
+      "tasks": ["task2_power"]
+    },
+    {
+      "name": "1000ms_tasks",
+      "period_ms": 1000,
+      "tasks": ["task3_display"]
+    }
+  ],
+  "driver": {
+    "buses": [
+      {"name": "i2c0", "controller": 0},
+      {"name": "i2c1", "controller": 1}
+    ]
+  },
+  "middle_ware": {
+    "channels": [
+      {"name": "power", "bus": "i2c0", "address": 64},
+      {"name": "lcd", "bus": "i2c1", "address": 60}
+    ],
+    "pmic": {
+      "channel": "power",
+      "current_limit_ma": 500,
+      "current_step_ma": 1
+    },
+    "lcd": {
+      "channel": "lcd",
+      "width": 32
+    }
+  },
+  "application": {
+    "tasks": [
+      {
+        "name": "task1_sample",
+        "service": "10ms_tasks",
+        "parameter": 1
+      },
+      {
+        "name": "task2_power",
+        "service": "100ms_tasks",
+        "dependency": "task1_sample",
+        "parameter": 250
+      },
+      {
+        "name": "task3_display",
+        "service": "1000ms_tasks",
+        "dependency": "task2_power"
+      }
+    ]
+  }
+}

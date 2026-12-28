@@ -1,0 +1,40 @@
+{
+  "application_header": "application/app_tasks.h",
+  "tasks": [
+    {
+      "name": "sample",
+      "status_type": "autoiot_sample_status_t",
+      "check": false,
+      "run_function": "autoiot_sample_body"
+    },
+    {
+      "name": "power",
+      "status_type": "autoiot_power_status_t",
+      "check": true,
+      "run_function": "autoiot_power_body"
+    },
+    {
+      "name": "display",
+      "status_type": "autoiot_display_status_t",
+      "check": true,
+      "run_function": "autoiot_display_body"
+    }
+  ],
+  "servers": [
+    {
+      "name": "sample_server",
+      "period_ms": 10,
+      "tasks": ["sample"]
+    },
+    {
+      "name": "power_server",
+      "period_ms": 100,
+      "tasks": ["power"]
+    },
+    {
+      "name": "display_server",
+      "period_ms": 1000,
+      "tasks": ["display"]
+    }
+  ]
+}
